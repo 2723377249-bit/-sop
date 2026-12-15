@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通用视频制作SOP · 亚克力音乐卡片制作包下载</title>
+<meta name="description" content="紫色亚克力音乐卡片视频渲染模板制作包：参考图、可复制提示词、render.py 渲染脚本与全套素材，替换歌手照片与音乐即可复刻 1920×1080 / 60fps 成片，成片时长随歌曲而定。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap">
+<style>
+:root{
+  --bg:#060210;
+  --bg-soft:#0c0620;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(168,85,247,.08);
+  --line:rgba(190,150,255,.16);
+  --line-strong:rgba(190,150,255,.34);
+  --txt:#f5f0ff;
+  --muted:#b6a9d6;
+  --purple:#a855f7;
+  --violet:#8b5cf6;
+  --pink:#ec4899;
+  --gold:#f2d7a0;
+  --cyan:#7dd3fc;
+  --font-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-display:"Montserrat","Noto Sans SC","PingFang SC",sans-serif;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--txt);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 10% -8%,rgba(139,92,246,.30),transparent 62%),
+    radial-gradient(820px 560px at 90% 2%,rgba(236,72,153,.17),transparent 60%),
+    radial-gradient(1050px 720px at 50% 112%,rgba(124,58,237,.24),transparent 64%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 46px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 46px);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+section{scroll-margin-top:84px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* ============ 导航 ============ */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,3,20,.66);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.nav.scrolled{border-bottom-color:var(--line);background:rgba(8,3,20,.88);box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em;font-size:15.5px;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 0 10px rgba(168,85,247,.65))}
+.brand b{background:linear-gradient(92deg,#ddd6fe,#f0abfc 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--muted);line-height:1}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav-links a{
+  font-size:13.5px;font-weight:500;color:var(--muted);padding:8px 13px;border-radius:999px;
+  transition:color .2s,background .2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--txt);background:rgba(168,85,247,.14)}
+.nav-download{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font-size:13.5px;font-weight:700;color:#fff;padding:9px 18px;border-radius:999px;
+  background:linear-gradient(135deg,#8b5cf6,#d946ef 58%,#ec4899);
+  box-shadow:0 8px 24px rgba(168,85,247,.42);transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.nav-download:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 12px 30px rgba(168,85,247,.55)}
+.nav-download svg{width:15px;height:15px}
+
+/* ============ 按钮 ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-sans);font-weight:700;cursor:pointer;border:none;transition:transform .22s,box-shadow .22s,filter .22s,background .22s;border-radius:999px}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{
+  color:#fff;font-size:16px;padding:16px 30px;
+  background:linear-gradient(135deg,#8b5cf6 0%,#c026d3 52%,#ec4899 100%);
+  box-shadow:0 14px 38px rgba(192,38,211,.42),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.09);box-shadow:0 20px 46px rgba(192,38,211,.55)}
+.btn-primary .size{font-family:var(--font-display);font-size:12px;font-weight:700;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+.btn-ghost{
+  color:var(--txt);font-size:15px;padding:15px 26px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-strong);
+}
+.btn-ghost:hover{background:rgba(168,85,247,.14);border-color:var(--purple);transform:translateY(-2px)}
+.btn-sm{font-size:13.5px;padding:10px 20px}
+
+/* ============ Hero ============ */
+.hero{padding:74px 0 60px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:0;align-items:start}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+  color:#e9d5ff;padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong);
+  background:linear-gradient(120deg,rgba(139,92,246,.16),rgba(236,72,153,.10));margin-bottom:24px;
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#c084fc;box-shadow:0 0 0 4px rgba(192,132,252,.18),0 0 12px #c084fc;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+.hero h1{font-size:clamp(33px,5.1vw,57px);font-weight:900;line-height:1.14;letter-spacing:-.01em;margin-bottom:20px}
+.hero h1 .grad{
+  background:linear-gradient(94deg,#c4b5fd 0%,#e879f9 46%,#f9a8d4 78%,#f2d7a0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead{font-size:16.5px;color:var(--muted);line-height:1.95;max-width:560px;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:#d9cff0;
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+}
+.chip svg{width:13.5px;height:13.5px;color:#c084fc}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:0;align-items:center;color:var(--muted);font-size:13px}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px;padding:0 16px}
+.hero-meta span:first-child{padding-left:0}
+.hero-meta span + span{border-left:1px solid var(--line)}
+.hero-meta b{color:var(--txt);font-family:var(--font-display);font-weight:800}
+
+.hero-visual{position:relative}
+.hero-frame{
+  position:relative;padding:11px;border-radius:30px;
+  background:linear-gradient(145deg,rgba(139,92,246,.65),rgba(217,70,239,.38) 45%,rgba(242,215,160,.42));
+  box-shadow:0 34px 90px rgba(124,58,237,.42),0 0 0 1px rgba(255,255,255,.06) inset;
+  animation:floaty 7s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-13px) rotate(.4deg)}}
+.hero-frame img{width:100%;border-radius:21px;aspect-ratio:16/9;object-fit:cover}
+.hero-frame::after{
+  content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.16) 45%,rgba(255,255,255,.05) 60%,transparent);
+  transform:skewX(-18deg);animation:shine 5.6s ease-in-out infinite;
+}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.hero-caption{text-align:center;color:var(--muted);font-size:12.5px;margin-top:20px;letter-spacing:.03em}
+.hero-flow{margin:4px 0 30px;border:1px solid var(--line);border-radius:22px;padding:24px 26px 26px;background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(168,85,247,.05));}
+.hf-head{margin-bottom:18px}
+.hf-head .kicker{margin-bottom:9px}
+.hf-head h3{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.hf-steps{list-style:none;display:flex;flex-direction:column;gap:17px}
+.hf-step{display:grid;grid-template-columns:42px 1fr;gap:15px;align-items:start}
+.hf-num{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,#8b5cf6,#d946ef);box-shadow:0 8px 22px rgba(168,85,247,.42)}
+.hf-body h4{font-size:15px;font-weight:700;margin-bottom:5px}
+.hf-body p{font-size:13.5px;color:var(--muted);line-height:1.85}
+.hf-download{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:14px}
+.hf-download .btn{flex:none}
+.hf-dl-hint{font-size:12.5px;color:var(--muted);line-height:1.7;max-width:360px}
+.hf-dl-hint b{color:#e9d5ff;font-weight:700}
+.hf-prompt{margin-top:13px;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:#0a0518}
+.hf-prompt-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.hf-prompt-title{font-size:12.5px;font-weight:700;color:#e9d5ff;display:inline-flex;align-items:center;gap:8px}
+.hf-prompt-title svg{width:14px;height:14px;color:#c084fc}
+.hf-prompt-bar .copy-btn{margin-left:auto;padding:6px 13px;font-size:11.5px}
+.hf-prompt pre{padding:14px 16px;max-height:270px;overflow-y:auto;font-family:var(--font-sans);font-size:12.8px;line-height:1.95;color:#e7defc;white-space:pre-wrap;word-break:break-word}
+.hf-prompt pre::-webkit-scrollbar{width:8px}
+.hf-prompt pre::-webkit-scrollbar-thumb{background:rgba(168,85,247,.35);border-radius:8px}
+.hf-cmds{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.hf-cmds .copy-btn{padding:8px 15px;font-size:12.5px}
+.hf-cmds-hint{margin-top:11px}
+.hf-body p.hf-cmds-tip{display:flex;align-items:center;gap:7px;margin:13px 0 0;font-size:12.5px;line-height:1.6;color:#c4b5fd}
+.hf-cmds-tip svg{width:14px;height:14px;color:#c084fc;flex:none}
+.hf-stage{margin-top:12px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.hf-stage-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.hf-stage-tag{font-size:11px;font-weight:800;letter-spacing:.03em;padding:3px 10px;border-radius:999px;color:#f3e8ff;background:linear-gradient(135deg,rgba(139,92,246,.5),rgba(217,70,239,.38));border:1px solid rgba(192,132,252,.45)}
+.hf-stage-tag.alt{color:#ddd6fe;background:rgba(255,255,255,.05);border-color:var(--line-strong)}
+.hf-stage-action{font-size:11.5px;font-weight:700;color:#c4b5fd;display:inline-flex;align-items:center;gap:6px}
+.hf-stage-action .dot{width:6px;height:6px;border-radius:50%;background:#c084fc;flex:none}
+.hf-stage-action.alt{color:#a5b4fc}
+.hf-stage .hf-cmds{margin-top:0}
+.hf-body p.hf-stage-desc{margin-top:9px;font-size:12.3px;line-height:1.75;color:var(--muted)}
+.hf-stage-desc b{color:#e9d5ff;font-weight:700}
+.hf-body p.hf-flow-note{margin-top:12px;font-size:12.3px;line-height:1.75;color:#c4b5fd}
+@media (max-width:640px){
+  .hero-flow{padding:18px 16px}
+  .hf-step{grid-template-columns:34px 1fr;gap:11px}
+  .hf-num{width:34px;height:34px;font-size:15px;border-radius:10px}
+}
+
+/* ============ 章节标题 ============ */
+.section{padding:82px 0}
+.sec-head{margin-bottom:38px;max-width:720px}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--font-display);
+  font-size:11.5px;font-weight:800;letter-spacing:.26em;color:#d8b4fe;text-transform:uppercase;margin-bottom:14px;
+}
+.kicker::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--pink))}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.25;letter-spacing:-.01em;margin-bottom:13px}
+.sec-head h2 .grad{background:linear-gradient(94deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{color:var(--muted);font-size:15.5px;line-height:1.9}
+.sec-head.row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;max-width:none}
+.sec-head.row .head-text{max-width:640px}
+
+/* ============ 预览 ============ */
+.video-card{
+  padding:14px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(168,85,247,.10),rgba(255,255,255,.03));
+  box-shadow:0 26px 70px rgba(0,0,0,.45);
+}
+.video-card video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9;object-fit:contain}
+.video-note{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:13.5px;margin:16px 6px 0;line-height:1.8}
+.video-note svg{width:17px;height:17px;flex:none;margin-top:3px;color:#c084fc}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.pv-card{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.pv-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 18px 44px rgba(124,58,237,.28)}
+.pv-card .thumb{aspect-ratio:16/10;overflow:hidden;background:#0a0518}
+.pv-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pv-card:hover .thumb img{transform:scale(1.05)}
+.pv-card .meta{padding:14px 16px 16px}
+.pv-card .meta h4{font-size:14px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.pv-card .meta h4 code{font-family:var(--font-display);font-size:12px;color:#e9d5ff;background:rgba(168,85,247,.14);padding:2px 8px;border-radius:7px;font-weight:700}
+.pv-card .meta p{font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ============ 文件清单 ============ */
+.file-panel{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(168,85,247,.04))}
+.file-row{
+  display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:center;
+  padding:15px 22px;border-bottom:1px solid rgba(190,150,255,.10);transition:background .2s;
+}
+.file-row:last-child{border-bottom:none}
+.file-row:hover{background:rgba(168,85,247,.08)}
+.file-row.child{grid-template-columns:46px 1fr auto;padding-left:40px}
+.file-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(168,85,247,.13);border:1px solid var(--line);color:#d8b4fe}
+.file-ic svg{width:18px;height:18px}
+.file-row.folder .file-ic{background:rgba(242,215,160,.12);border-color:rgba(242,215,160,.28);color:var(--gold)}
+.file-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.file-name code{font-family:var(--font-display);font-size:13px;color:#f3e8ff}
+.file-desc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.65}
+.file-size{font-family:var(--font-display);font-size:12.5px;font-weight:700;color:#cbb8ee;white-space:nowrap;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+.file-tag{font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:2px 9px;border-radius:6px;background:rgba(236,72,153,.14);color:#f9a8d4;border:1px solid rgba(236,72,153,.28)}
+
+/* ============ 流程 ============ */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.step-card{
+  position:relative;border:1px solid var(--line);border-radius:18px;padding:24px 20px 22px;
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(168,85,247,.035));
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.step-card:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 20px 46px rgba(124,58,237,.26)}
+.step-num{
+  font-family:var(--font-display);font-size:34px;font-weight:800;line-height:1;margin-bottom:14px;
+  background:linear-gradient(135deg,#c4b5fd,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:.95;
+}
+.step-card h3{font-size:14.5px;font-weight:700;margin-bottom:9px;line-height:1.5}
+.step-card p{font-size:12.8px;color:var(--muted);line-height:1.85}
+.step-card::before{content:"";position:absolute;top:0;left:20px;right:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(217,70,239,.7),transparent);opacity:0;transition:opacity .25s}
+.step-card:hover::before{opacity:1}
+
+/* ============ 提示词 ============ */
+.prompt-card{border:1px solid var(--line-strong);border-radius:22px;overflow:hidden;background:linear-gradient(170deg,rgba(20,10,42,.92),rgba(10,5,24,.94));box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.prompt-bar{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.prompt-bar .bar-title{font-size:13px;font-weight:700;color:#e9d5ff;display:flex;align-items:center;gap:8px}
+.prompt-bar .bar-title svg{width:15px;height:15px;color:#c084fc}
+.prompt-bar .btn{margin-left:auto}
+.prompt-body{padding:24px 26px;max-height:440px;overflow-y:auto}
+.prompt-body pre{
+  font-family:var(--font-sans);font-size:13.6px;line-height:2.0;color:#e7defc;white-space:pre-wrap;word-break:break-word;
+}
+.prompt-body::-webkit-scrollbar{width:9px}
+.prompt-body::-webkit-scrollbar-thumb{background:rgba(168,85,247,.35);border-radius:9px}
+.prompt-body::-webkit-scrollbar-track{background:transparent}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;
+  padding:8px 16px;border-radius:999px;border:1px solid var(--line-strong);
+  background:linear-gradient(135deg,rgba(139,92,246,.5),rgba(217,70,239,.4));transition:filter .2s,transform .2s;
+}
+.copy-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.copy-btn.ok{background:linear-gradient(135deg,#16a34a,#22c55e);border-color:rgba(74,222,128,.5)}
+.copy-btn svg{width:14px;height:14px}
+
+/* ============ 配置 ============ */
+.config-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:start}
+.config-table{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.cfg-row{display:grid;grid-template-columns:172px 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(190,150,255,.10);align-items:start}
+.cfg-row:last-child{border-bottom:none}
+.cfg-key{font-family:var(--font-display);font-size:12.8px;font-weight:700;color:#d8b4fe;word-break:break-all;padding-top:2px}
+.cfg-val{font-size:13px;color:var(--muted);line-height:1.8}
+.cfg-val .def{display:inline-block;margin-top:7px;font-family:var(--font-display);font-size:11.5px;color:#f2d7a0;background:rgba(242,215,160,.10);border:1px solid rgba(242,215,160,.24);padding:2px 10px;border-radius:7px}
+.code-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0a0518}
+.code-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:#e9d5ff;background:rgba(255,255,255,.03)}
+.code-head svg{width:15px;height:15px;color:#c084fc}
+.code-head .copy-btn{margin-left:auto;padding:6px 13px;font-size:11.5px}
+.code-body{padding:18px 20px;overflow-x:auto}
+.code-body pre{font-family:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;font-size:12.8px;line-height:1.95;color:#d9ccff;white-space:pre}
+.code-body .k{color:#f0abfc}.code-body .s{color:#f2d7a0}.code-body .n{color:#7dd3fc}
+.config-tip{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:12.8px;color:var(--muted);line-height:1.8;padding:14px 16px;border-radius:14px;border:1px solid rgba(242,215,160,.24);background:rgba(242,215,160,.07)}
+.config-tip svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold)}
+
+/* ============ 环境 ============ */
+.req-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.req-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel);transition:transform .25s,border-color .25s}
+.req-card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.req-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:15px;background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(236,72,153,.22));border:1px solid var(--line);color:#e9d5ff}
+.req-ic svg{width:22px;height:22px}
+.req-card h3{font-size:15px;font-weight:700;margin-bottom:7px}
+.req-card p{font-size:12.8px;color:var(--muted);line-height:1.8}
+.run-card{border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;background:linear-gradient(170deg,rgba(20,10,42,.9),rgba(10,5,24,.94))}
+.run-body{padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.run-cmd{font-family:"Cascadia Code",Consolas,monospace;font-size:14px;color:#f0abfc;background:rgba(168,85,247,.12);border:1px solid var(--line);padding:11px 18px;border-radius:12px;display:inline-flex;align-items:center;gap:10px}
+.run-cmd .prompt-sym{color:#7dd3fc;font-weight:700}
+.run-desc{font-size:13px;color:var(--muted);line-height:1.8;flex:1;min-width:240px}
+.notes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.note-item{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.8}
+.note-item svg{width:17px;height:17px;flex:none;margin-top:4px;color:#c084fc}
+.note-item b{color:#e9d5ff;font-weight:700}
+
+/* ============ CTA ============ */
+.cta{
+  position:relative;overflow:hidden;text-align:center;border:1px solid var(--line-strong);border-radius:28px;
+  padding:64px 32px;background:
+    radial-gradient(700px 300px at 50% -20%,rgba(168,85,247,.28),transparent 70%),
+    linear-gradient(170deg,rgba(255,255,255,.055),rgba(168,85,247,.06));
+}
+.cta h2{font-size:clamp(25px,3.6vw,38px);font-weight:900;margin-bottom:14px}
+.cta h2 .grad{background:linear-gradient(94deg,#c4b5fd,#f0abfc,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta p{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto 30px;line-height:1.9}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.cta .fine{font-size:12.5px;color:var(--muted)}
+
+/* ============ 页脚 ============ */
+.footer{border-top:1px solid var(--line);padding:38px 0 46px;margin-top:30px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.footer .brand{font-size:14px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:13px;color:var(--muted);transition:color .2s}
+.footer-links a:hover{color:#e9d5ff}
+.footer-copy{width:100%;border-top:1px solid rgba(190,150,255,.09);margin-top:22px;padding-top:20px;font-size:12px;color:#8d7fb0;line-height:1.9}
+
+/* ============ 滚动显现 ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 响应式 ============ */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-visual{max-width:620px;margin:0 auto;width:100%}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .config-grid{grid-template-columns:1fr}
+  .preview-grid{grid-template-columns:1fr 1fr}
+  .req-grid{grid-template-columns:1fr}
+  .notes{grid-template-columns:1fr}
+  .sec-head.row{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .nav-inner{gap:12px}
+  .nav-download{margin-left:auto;padding:9px 15px;font-size:12.5px}
+  .hero{padding:52px 0 44px}
+  .section{padding:60px 0}
+  .steps{grid-template-columns:1fr}
+  .preview-grid{grid-template-columns:1fr}
+  .file-row,.file-row.child{grid-template-columns:38px 1fr;gap:12px;padding:14px 16px}
+  .file-size{grid-column:2;justify-self:start}
+  .cfg-row{grid-template-columns:1fr;gap:6px;padding:14px 16px}
+  .cta{padding:48px 22px}
+  .hero-actions .btn{width:100%}
+  .hero-meta span{padding:0 11px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Crystal 首页">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lg1" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#c4b5fd"/><stop offset=".5" stop-color="#d946ef"/><stop offset="1" stop-color="#f9a8d4"/>
+        </linearGradient></defs>
+        <path d="M16 2.5 27 9v14L16 29.5 5 23V9L16 2.5Z" stroke="url(#lg1)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M16 2.5 16 16m0 0L5 9m11 7 11-7M16 16v13.5" stroke="url(#lg1)" stroke-width="1.3" stroke-linejoin="round" opacity=".75"/>
+      </svg>
+      <span><b>CRYSTAL</b><small>ACRYLIC MUSIC CARD</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#preview">效果预览</a>
+      <a href="#contents">包内清单</a>
+      <a href="#config">参数配置</a>
+    </div>
+    <a class="nav-download" href="assets/Crystal_Template_V6_Final.zip" download="Crystal_Template_V6_Final.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 21h14"/></svg>
+      <span>下载 ZIP</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span><span>GPT 制作包 · 视频渲染模板 · 完整成片</span></span>
+      <h1>通用视频制作<br><span class="grad">SOP</span></h1>
+      <p class="lead">内含成品参考图、可直接复制给制作助手的提示词、<b style="color:#e9d5ff">render.py</b> 渲染脚本与全套舞台素材。替换歌手照片与音乐、填好四项信息，即可复刻 1920×1080 / 60fps 的亚克力相框音乐卡片。</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg><span>16:9 横屏</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><span>1920×1080</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>60 fps · 默认 900 帧</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/></svg><span>Pillow + NumPy + FFmpeg</span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>约 32.1 MB</span></span>
+      </div>
+      <div class="hero-flow">
+        <div class="hf-head">
+          <span class="kicker">制作流程</span>
+          <h3>三步生成你的音乐卡片</h3>
+        </div>
+        <ol class="hf-steps">
+          <li class="hf-step">
+            <span class="hf-num">1</span>
+            <div class="hf-body">
+              <h4>准备歌曲与歌手图片</h4>
+              <p>拿到需要制作的歌曲和对应的歌手图片。</p>
+            </div>
+          </li>
+          <li class="hf-step">
+            <span class="hf-num">2</span>
+            <div class="hf-body">
+              <h4>选背景色，把制作包交给 GPT</h4>
+              <p>根据歌手图片选择一个背景颜色，然后将制作包拿给 GPT，在提示词里说明音乐、歌手图片和选择的颜色。</p>
+              <div class="hf-download">
+                <a class="btn btn-primary btn-sm" href="assets/Crystal_Template_V6_Final.zip" download="Crystal_Template_V6_Final.zip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 21h14"/></svg>
+                  <span>下载制作包 ZIP</span><span class="size">32.1 MiB</span>
+                </a>
+                <span class="hf-dl-hint">还没有制作包？先点此下载，解压后把整个文件夹连同下方提示词一起发给 GPT。</span>
+              </div>
+              <div class="hf-prompt">
+                <div class="hf-prompt-bar">
+                  <span class="hf-prompt-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></svg>
+                    <span>提示词 · 可直接复制</span>
+                  </span>
+                  <button class="copy-btn" type="button" data-copy="hero-prompt-text" aria-label="复制提示词">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span class="copy-label">一键复制</span>
+                  </button>
+                </div>
+                <pre id="hero-prompt-text">请直接用随附的亚克力音乐卡片模板渲染完整成片（时长与所选歌曲一致，不固定为 15 秒），并返回可下载的 MP4。
+歌手图片＝[附件文件名]；歌曲名＝[准确文字]；背景配色＝[主色和深底色，默认深紫黑]；音乐＝[附件文件名]。
+有制作包时沿用包内渲染脚本、背景和运动轨迹。以参考图为构图和材质标准。横屏 16:9，1920×1080，60 fps。中央竖向圆角相框约占画面宽度四分之一、高度六成。用上传的真实照片等比裁切，保留脸和手势。照片平贴在框内，四角蓝、紫、粉、浅金自然渐变的细边框略有厚度，外层抛光透明亚克力有清晰圆角侧壁。相框缓慢左右摇摆，每约 4.08 秒完成一次往返；高光随转角在侧面平滑移动和淡出。外侧两段对角细光条沿边移动，速度独立于音乐。
+框内下方铺黑色渐变，白色粗斜体《歌曲名》居中，下一行细波形随新音频逐帧起伏。标题和波形都贴在卡片上随透视转动。深色背景上，用连续弧形光带穿过卡片后方，两侧漂浮透明碎片，湿地面只映出当前帧相框的柔和倒影。合成前清除旧相框及其倒影，逐秒检查下沿，避免露出第二个紫色框角。背景配色作用于舞台、碎片和反射，保留自然肤色和四色内框。画面文字仅保留框内歌名。配入指定的原音频，全程连续渲染。导出后检查全片帧完整、音画等长、光带连续、侧面反光柔和、文字无裁切，提供成片下载。</pre>
+              </div>
+            </div>
+          </li>
+          <li class="hf-step">
+            <span class="hf-num">3</span>
+            <div class="hf-body">
+              <h4>分阶段发送：预览图追加到提示词，视频指令确认后单独发</h4>
+              <p>第 2 步主提示词连同歌曲名、歌曲音频和所选配色发给 GPT 时，先在提示词末尾追加「先给我预览图」；预览图确认无误后，再把视频指令作为新消息单独发给 GPT。</p>
+              <p class="hf-cmds-tip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                点击各指令按钮即可复制，按下方阶段粘贴到提示词末尾或单独发送。
+              </p>
+              <div class="hf-stage">
+                <div class="hf-stage-head">
+                  <span class="hf-stage-tag">阶段 1 · 预览图</span>
+                  <span class="hf-stage-action"><span class="dot"></span>追加到第 2 步提示词末尾，一起发送</span>
+                </div>
+                <div class="hf-cmds">
+                  <button class="copy-btn" type="button" id="cmd-preview-img" data-copy="cmd-preview-img" aria-label="复制指令：先给我预览图">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span class="copy-label">先给我预览图</span>
+                  </button>
+                </div>
+                <p class="hf-stage-desc">复制后粘贴到上方主提示词的末尾，与提示词、歌手图片、歌曲和配色一起发给 GPT，先出静态预览图确认构图与配色。</p>
+              </div>
+              <div class="hf-stage">
+                <div class="hf-stage-head">
+                  <span class="hf-stage-tag alt">阶段 2 · 5s 预览视频</span>
+                  <span class="hf-stage-action alt"><span class="dot"></span>预览图确认后 · 单独发送</span>
+                </div>
+                <div class="hf-cmds">
+                  <button class="copy-btn" type="button" id="cmd-preview-video" data-copy="cmd-preview-video" aria-label="复制指令：先给我5s预览视频">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <span class="copy-label">先给我 5s 预览视频</span>
+                  </button>
+                </div>
+                <p class="hf-stage-desc">预览图构图、配色确认无误后，把这条指令作为<b>新消息单独</b>发给 GPT，先渲染 5s 预览视频核对摇摆、光带与倒影动效。</p>
+              </div>
+              <div class="hf-stage">
+                <div class="hf-stage-head">
+                  <span class="hf-stage-tag alt">阶段 3 · 完整视频</span>
+                  <span class="hf-stage-action alt"><span class="dot"></span>预览视频确认后 · 单独发送</span>
+                </div>
+                <div class="hf-cmds">
+                  <button class="copy-btn" type="button" id="cmd-full-video" data-copy="cmd-full-video" aria-label="复制指令：生成完整视频">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/></svg>
+                    <span class="copy-label">生成完整视频</span>
+                  </button>
+                </div>
+                <p class="hf-stage-desc">5s 预览视频的动效确认无误后，把这条指令<b>单独</b>发给 GPT，渲染完整成片（时长与所选歌曲一致）。</p>
+              </div>
+              <p class="hf-flow-note">注意：只有「先给我预览图」需要追加到主提示词末尾；「5s 预览视频」和「生成完整视频」都在对应预览确认后单独发送，不要追加进原提示词。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="assets/Crystal_Template_V6_Final.zip" download="Crystal_Template_V6_Final.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 21h14"/></svg>
+          <span>下载制作包 ZIP</span><span class="size">32.1 MiB</span>
+        </a>
+        <a class="btn btn-ghost" href="#preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>查看效果预览</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><b>11</b> 个文件</span>
+        <span><b>3</b> 步制作流程</span>
+        <span><b>按歌曲时长</b> 连续渲染成片</span>
+        <span><b>1</b> 条提示词复用</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 效果预览 ===== -->
+<section class="section" id="preview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Preview</span>
+      <h2>效果<span class="grad">预览</span></h2>
+      <p>深紫黑舞台、中央亚克力相框缓慢摇摆，弧形光带穿过卡片后方，两侧漂浮透明碎片，湿地面映出柔和倒影。下方视频为包内模板舞台源视频。</p>
+    </div>
+    <div class="video-card reveal">
+      <video controls preload="metadata" poster="assets/stage-poster.jpg">
+        <source src="assets/stage.mp4" type="video/mp4">
+        您的浏览器不支持视频播放，可直接下载 ZIP 查看 assets/stage.mp4。
+      </video>
+      <p class="video-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>stage.mp4 是模板舞台源视频（含示例音轨与运动轨迹），render.py 会逐帧读取它作为背景；最终成片的构图、相框材质与文字以 Crystal_Final_Reference.png 为准。</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 包内清单 ===== -->
+<section class="section" id="contents">
+  <div class="wrap">
+    <div class="sec-head row reveal">
+      <div class="head-text">
+        <span class="kicker">Package Contents</span>
+        <h2>包内<span class="grad">文件清单</span></h2>
+        <p>下载 ZIP 并解压后，即可得到以下完整目录结构；脚本、素材与说明一一对应。</p>
+      </div>
+      <a class="btn btn-primary btn-sm" href="assets/Crystal_Template_V6_Final.zip" download="Crystal_Template_V6_Final.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 21h14"/></svg>
+        <span>下载全部文件</span>
+      </a>
+    </div>
+    <div class="file-panel reveal">
+      <div class="file-row">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+        <span><span class="file-name"><code>Crystal_Final_Reference.png</code><span class="file-tag">参考图</span></span><span class="file-desc">V6 成品效果参考，构图与亚克力材质标准（1920×1080）。</span></span>
+        <span class="file-size">1.14 MB</span>
+      </div>
+      <div class="file-row">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+        <span><span class="file-name"><code>制作流程与提示词.txt</code><span class="file-tag">说明</span></span><span class="file-desc">V6 交接说明、可复制提示词、v2–v6 版本演进与最终交付（V6＋局部补线）流程。</span></span>
+        <span class="file-size">5.87 KB</span>
+      </div>
+      <div class="file-row">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
+        <span><span class="file-name"><code>settings.json</code><span class="file-tag">配置</span></span><span class="file-desc">歌名、照片、音乐、音频起点、色相偏移、字体，以及 V6 新增 theme_color 主题色。</span></span>
+        <span class="file-size">219 B</span>
+      </div>
+      <div class="file-row">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><path d="m14 4-4 16"/></svg></span>
+        <span><span class="file-name"><code>render.py</code><span class="file-tag">脚本</span></span><span class="file-desc">V6 渲染主程序：主题色、连续坐标映射清旧框、整体内卡缩进、透明倒影与 15s 成片输出。</span></span>
+        <span class="file-size">12.29 KB</span>
+      </div>
+      <div class="file-row">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><path d="m14 4-4 16"/></svg></span>
+        <span><span class="file-name"><code>local_lines.py</code><span class="file-tag">补线</span></span><span class="file-desc">V6 最终交付的左下角局部补线后处理脚本，对编码后画面沿原线条补齐短断段。</span></span>
+        <span class="file-size">2.08 KB</span>
+      </div>
+      <div class="file-row">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></span>
+        <span><span class="file-name"><code>V6_Local_Lines_2s.mp4</code><span class="file-tag">样片</span></span><span class="file-desc">已确认的黑金配色 2 秒参考样片，用于先核对 V6 画面、主题色与补线效果。</span></span>
+        <span class="file-size">4.11 MB</span>
+      </div>
+      <div class="file-row folder">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span>
+        <span><span class="file-name"><code>assets/</code><span class="file-tag">素材目录</span></span><span class="file-desc">外框材质、示例人像、舞台源视频、标题字体与字体授权。</span></span>
+        <span class="file-size">≈27.0 MB</span>
+      </div>
+      <div class="file-row child">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+        <span><span class="file-name"><code>assets/frame.png</code></span><span class="file-desc">亚克力外框材质贴图，参与透视合成，需保留。</span></span>
+        <span class="file-size">2.39 MB</span>
+      </div>
+      <div class="file-row child">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+        <span><span class="file-name"><code>assets/portrait.png</code></span><span class="file-desc">默认示例歌手照片，可被新照片替换。</span></span>
+        <span class="file-size">2.82 MB</span>
+      </div>
+      <div class="file-row child">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></span>
+        <span><span class="file-name"><code>assets/stage.mp4</code></span><span class="file-desc">15 秒模板舞台源视频，提供背景画面、运动轨迹与示例音轨。</span></span>
+        <span class="file-size">21.44 MB</span>
+      </div>
+      <div class="file-row child">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
+        <span><span class="file-name"><code>assets/LiberationSans-BoldItalic.ttf</code></span><span class="file-desc">粗斜体标题字体，匹配模板歌名样式；中文歌名需另指定中文字库。</span></span>
+        <span class="file-size">399 KB</span>
+      </div>
+      <div class="file-row child">
+        <span class="file-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg></span>
+        <span><span class="file-name"><code>assets/font-license.txt</code></span><span class="file-desc">Liberation Sans 字体开源授权说明（SIL Open Font License）。</span></span>
+        <span class="file-size">5.62 KB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 参数配置 ===== -->
+<section class="section" id="config">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Configuration</span>
+      <h2>settings.json <span class="grad">参数说明</span></h2>
+      <p>解压后编辑 settings.json，或直接交由助手修改；默认值用于重现示例。</p>
+    </div>
+    <div class="config-grid">
+      <div class="config-table reveal">
+        <div class="cfg-row">
+          <span class="cfg-key">title</span>
+          <span class="cfg-val">不带书名号的歌名，渲染为框内白色粗斜体标题。<span class="def">默认：I’m Not Yours</span></span>
+        </div>
+        <div class="cfg-row">
+          <span class="cfg-key">portrait</span>
+          <span class="cfg-val">歌手照片路径，按内窗比例居中裁切并压暗下部。<span class="def">默认：assets/portrait.png</span></span>
+        </div>
+        <div class="cfg-row">
+          <span class="cfg-key">music</span>
+          <span class="cfg-val">新音乐文件路径；留空时使用 stage.mp4 自带示例音轨。<span class="def">默认：空（示例音轨）</span></span>
+        </div>
+        <div class="cfg-row">
+          <span class="cfg-key">audio_start</span>
+          <span class="cfg-val">音频起点（秒），起点之后须有足够 15 秒连续音频。<span class="def">默认：0</span></span>
+        </div>
+        <div class="cfg-row">
+          <span class="cfg-key">background_hue_shift_degrees</span>
+          <span class="cfg-val">背景相对原紫色的色相偏移角度，例如蓝色约 -40；银白、黑金等需另外做饱和度与亮度映射。<span class="def">默认：0</span></span>
+        </div>
+        <div class="cfg-row">
+          <span class="cfg-key">theme_color</span>
+          <span class="cfg-val">V6 新增主题色（#RRGGBB），统一作用于背景、碎片、外围光条、亚克力正面/侧壁/高光、波形与地面倒影；非空时优先于 background_hue_shift_degrees。<span class="def">默认：#9055FF（紫）</span></span>
+        </div>
+        <div class="cfg-row">
+          <span class="cfg-key">font</span>
+          <span class="cfg-val">支持歌名字形的 TTF/OTF 字体路径；中文歌名需指定中文字库。<span class="def">默认：LiberationSans-BoldItalic.ttf</span></span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="code-card">
+          <div class="code-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>settings.json</span>
+            <button class="copy-btn" type="button" data-copy="json-text" aria-label="复制配置">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-label">复制</span>
+            </button>
+          </div>
+          <div class="code-body">
+<pre id="json-text">{
+  <span class="k">"title"</span>: <span class="s">"I’m Not Yours"</span>,
+  <span class="k">"portrait"</span>: <span class="s">"assets/portrait.png"</span>,
+  <span class="k">"music"</span>: <span class="s">""</span>,
+  <span class="k">"audio_start"</span>: <span class="n">0</span>,
+  <span class="k">"background_hue_shift_degrees"</span>: <span class="n">0</span>,
+  <span class="k">"theme_color"</span>: <span class="s">"#9055FF"</span>,
+  <span class="k">"font"</span>: <span class="s">"assets/LiberationSans-BoldItalic.ttf"</span>
+}</pre>
+          </div>
+        </div>
+        <div class="config-tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          <span>V6 推荐直接用 theme_color 指定主色（如金色 #E6B843、蓝色 #438DFF、银白 #FFFFFF、紫色 #9055FF），主题色会联动亚克力外壳、光条、波形与倒影；四色渐变条与人物照片保留独立遮罩、原色不变。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 底部 CTA ===== -->
+<section class="section" style="padding-top:30px">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>准备好生成你的<span class="grad">音乐卡片</span>了吗？</h2>
+      <p>下载完整制作包，解压后替换歌手照片与音乐、编辑 settings.json，或直接把提示词发给制作助手，即可开始渲染。</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="assets/Crystal_Template_V6_Final.zip" download="Crystal_Template_V6_Final.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 21h14"/></svg>
+          <span>立即下载 Crystal_Template_V6_Final.zip</span><span class="size">32.1 MiB</span>
+        </a>
+      </div>
+      <p class="fine">V6 包内含参考图 · 提示词 · render.py · local_lines.py · 2 秒样片 · settings.json · 全套 assets 素材</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2.5 27 9v14L16 29.5 5 23V9L16 2.5Z" stroke="#c084fc" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M16 2.5 16 16m0 0L5 9m11 7 11-7M16 16v13.5" stroke="#e879f9" stroke-width="1.3" stroke-linejoin="round" opacity=".75"/>
+        </svg>
+        <span><b>CRYSTAL</b><small>ACRYLIC MUSIC CARD TEMPLATE</small></span>
+      </a>
+      <div class="footer-links">
+        <a href="#preview">效果预览</a>
+        <a href="#contents">包内清单</a>
+        <a href="#config">参数配置</a>
+      </div>
+    </div>
+    <p class="footer-copy">Crystal Final Template · 紫色亚克力音乐卡片 GPT 制作包下载页。Liberation Sans 字体遵循 SIL Open Font License；示例人像、舞台视频与外框素材仅用于模板演示，二次创作请确保已获得相应授权。本页面仅提供模板文件下载与使用说明，成片效果以实际渲染为准。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 导航滚动阴影 */
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 12){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* 滚动显现 */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 一键复制 */
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var targetId = btn.getAttribute('data-copy');
+      var target = document.getElementById(targetId);
+      if(!target) return;
+      var text = target.innerText;
+      var label = btn.querySelector('.copy-label');
+      var original = label ? label.textContent : '';
+      function done(){
+        btn.classList.add('ok');
+        if(label) label.textContent = '已复制 ✓';
+        setTimeout(function(){
+          btn.classList.remove('ok');
+          if(label) label.textContent = original;
+        }, 2000);
+      }
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
