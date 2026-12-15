@@ -1,4 +1,4 @@
-# 通用视频制作SOP · 亚克力音乐卡片制作包下载页（Vercel 部署包 · V6）
+# 通用视频制作SOP · 亚克力音乐卡片制作包下载页（Vercel 部署包 · Original）
 
 纯静态站点，**无需 npm install、无需构建**，解压后即可部署到 Vercel。
 
@@ -9,13 +9,13 @@ vercel-deploy/
 ├── index.html                                  下载页主文件（入口）
 ├── README.md                                   本说明
 └── assets/
-    ├── Crystal_Template_V6_Final.zip           V6 制作包本体（约 32.1 MiB，页面下载按钮指向它）
-    ├── stage.mp4                               舞台预览视频（约 21.4 MiB）
-    └── stage-poster.jpg                        舞台视频封面（取自 stage.mp4 真实画面）
+    ├── Original_Acrylic_Template_Final.zip     原版透明亚克力制作包本体（约 26.7 MiB，页面下载按钮指向它）
+    ├── reference.mp4                           原版成片预览视频（约 21.4 MiB）
+    └── stage-poster.jpg                        视频封面（取自 reference.mp4 真实画面）
 ```
 
 > 注意：`index.html` 与 `assets/` 必须保持同级，不要把 assets 拆散或改名。
-> 页面「包内文件清单」里的 `Crystal_Final_Reference.png`、`V6_Local_Lines_2s.mp4`、`assets/frame.png`、`assets/portrait.png`、`assets/LiberationSans-BoldItalic.ttf`、`assets/font-license.txt` 等均为 **ZIP 制作包内部**文件，已包含在 `Crystal_Template_V6_Final.zip` 中；本站 `assets/` 只放页面直接加载的文件。
+> 页面「包内文件清单」里的 `Reference.png`、`制作流程与提示词.txt`、`settings.json`、`render.py`、`render_hd.py`、`purple_motion.py`、`not_yours_motion.py`、`not_yours_glass_preview.py`、`orange_spectrum.py`、`requirements.txt`、`assets/portrait.png`、`assets/purple_stage.png`、`assets/LiberationSans-BoldItalic.ttf`、`assets/font-license.txt` 等均为 **ZIP 制作包内部**文件，已包含在 `Original_Acrylic_Template_Final.zip` 中；本站 `assets/` 只放页面直接加载的文件。
 
 ## 部署方式一：Vercel CLI（推荐，最稳）
 
@@ -48,9 +48,9 @@ vercel-deploy/
 
 ## 常见问题
 
-- **文件大小**：Vercel Hobby 免费版单文件上限 100MB，本包最大文件约 32.1MB，可正常部署；整包约 53.7MB。
+- **文件大小**：Vercel Hobby 免费版单文件上限 100MB，本包最大文件约 26.7 MiB，可正常部署；部署目录合计约 48.3 MiB（交付 zip 约 50.9 MiB）。
 - **下载按钮**：页面所有下载/预览均使用相对路径 `assets/...`，同域下载，部署到任意子路径或绑定自定义域名都能正常工作。
 - **更新页面**：替换 `index.html` 后重新部署即可。
-- **更新制作包**：用新的 ZIP 替换 `assets/Crystal_Template_V6_Final.zip`，并同步修改 `index.html` 中的文件名与大小文案，再重新部署。
-- **更新视频封面**：用 ffmpeg 从 `stage.mp4` 截取清晰帧，覆盖 `assets/stage-poster.jpg` 即可，无需改 HTML。
+- **更新制作包**：用新的 ZIP 替换 `assets/Original_Acrylic_Template_Final.zip`，并同步修改 `index.html` 中的文件名与大小文案，再重新部署。
+- **更新视频封面**：用 ffmpeg 从 `reference.mp4` 截取清晰帧，覆盖 `assets/stage-poster.jpg` 即可，无需改 HTML。
 - **自定义域名**：Vercel Dashboard → 项目 → Settings → Domains 添加域名，按提示配置 DNS 即可。
